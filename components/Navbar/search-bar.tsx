@@ -1,13 +1,15 @@
 "use client";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-export default function SearchBar() {
+function SearchBarInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const [query, setQuery] = useState(searchParams.get("search") || "");
-  const [category, setCategory] = useState(searchParams.get("category") || "الكل");
+  const [category, setCategory] = useState(
+    searchParams.get("category") || "الكل",
+  );
 
   // ✅ دالة موحّدة لبناء الرابط وتنفيذ الفلترة، تستقبل category كـ parameter
   // عشان نتجنب مشكلة الـ state القديم (stale state) لما نستدعيها من onChange مباشرة
@@ -15,7 +17,8 @@ export default function SearchBar() {
     const params = new URLSearchParams();
 
     if (newQuery.trim()) params.set("search", newQuery.trim());
-    if (newCategory && newCategory !== "الكل") params.set("category", newCategory);
+    if (newCategory && newCategory !== "الكل")
+      params.set("category", newCategory);
 
     router.push(`/products?${params.toString()}`);
   };
@@ -74,10 +77,29 @@ export default function SearchBar() {
         type="submit"
         className="bg-gradient-to-r from-[#d48c56] to-[#b36d39] w-14 flex items-center justify-center"
       >
-        <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        <svg
+          className="w-5 h-5 text-white"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+          />
         </svg>
       </button>
     </form>
+  );
+}
+
+// ✅ هذا هو المكوّن الذي يُصدَّر: يلفّ الأصلي بـ Suspense
+// فيصير آمناً للاستخدام في أي مكان (Navbar وغيره) أثناء الـ build
+export default function SearchBar() {
+  return (
+    <Suspense fallback={<div className="flex-1 max-w-xl h-11" />}>
+      <SearchBarInner />
+    </Suspense>
   );
 }

@@ -28,12 +28,33 @@ const products = [
 ];
 
 async function main() {
+  await prisma.userRole.updateMany({
+    where: { isDefault: true, slug: { not: "customer" } },
+    data: { isDefault: false },
+  });
+
+  await prisma.userRole.upsert({
+    where: { slug: "customer" },
+    update: {
+      name: "عميل",
+      description: "الدور الافتراضي للعملاء المسجلين",
+      isDefault: true,
+    },
+    create: {
+      slug: "customer",
+      name: "عميل",
+      description: "الدور الافتراضي للعملاء المسجلين",
+      isDefault: true,
+    },
+  });
+
+  console.log("✅ تم إعداد دور العميل الافتراضي.");
   console.log("🌱 بدء إضافة المنتجات...");
 
   for (const product of products) {
     await prisma.product.upsert({
       where: { id: product.id },
-      update: product,
+      update: {},
       create: product,
     });
     console.log(`✅ تمت إضافة/تحديث: ${product.nameAr}`);

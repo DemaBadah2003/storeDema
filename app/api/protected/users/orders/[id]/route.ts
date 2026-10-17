@@ -5,9 +5,9 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/auth-options";
 
 export async function POST(
   req: Request,
-  { params }: { params: Promise<{ id: string }> } // ← Promise
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const { id } = await params; // ← await هنا
+  const { id } = await params;
 
   const session = await getServerSession(authOptions);
 
@@ -22,10 +22,17 @@ export async function POST(
     return NextResponse.json({ error: "غير مصرح" }, { status: 403 });
   }
 
-  const { items } = await req.json();
+  // ✅ نقرأ بيانات الشحن والدفع (مطابقة لموديل Order في schema.prisma)
+  const { items, fullName, phone, city, address, notes, paymentMethod } =
+    await req.json();
 
   if (!items?.length) {
     return NextResponse.json({ error: "السلة فارغة" }, { status: 400 });
+  }
+
+  // ✅ تحقق بسيط من بيانات الشحن
+  if (!fullName?.trim() || !phone?.trim() || !city?.trim() || !address?.trim()) {
+    return NextResponse.json({ error: "بيانات الشحن مطلوبة" }, { status: 400 });
   }
 
   const productIds = items.map((i: { productId: string }) => i.productId);
@@ -49,7 +56,8 @@ export async function POST(
     }
   }
 
-  const totalAmount = items.reduce(
+  // ✅ المجموع الفرعي (بدون شحن)
+  const subtotal = items.reduce(
     (sum: number, item: { productId: string; quantity: number }) => {
       const product = products.find((p) => p.id === item.productId)!;
       return sum + product.price * item.quantity;
@@ -57,10 +65,22 @@ export async function POST(
     0
   );
 
+  // نفس منطق صفحة الـ checkout
+  const shipping = subtotal > 100 ? 0 : 15;
+  const totalAmount = subtotal + shipping;
+
   const order = await prisma.$transaction(async (tx) => {
     const newOrder = await tx.order.create({
       data: {
         userId: targetUserId,
+        fullName: fullName.trim(),
+        phone: phone.trim(),
+        city: city.trim(),
+        address: address.trim(),
+        notes: notes?.trim() || null,
+        paymentMethod: paymentMethod ?? "cash",
+        subtotal,
+        shipping,
         totalAmount,
         status: "جاري التجهيز",
         items: {
@@ -101,9 +121,9 @@ export async function POST(
 
 export async function PATCH(
   req: Request,
-  { params }: { params: Promise<{ id: string }> } // ← Promise
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const { id } = await params; // ← await هنا
+  const { id } = await params;
 
   const session = await getServerSession(authOptions);
 

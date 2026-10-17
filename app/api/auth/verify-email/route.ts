@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
-import { UserStatus, VerificationTokenPurpose } from '@prisma/client';
+import { db as prisma } from '@/lib/db';
+import { UserStatus } from '@/lib/generated/prisma/client';
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
@@ -13,7 +13,6 @@ export async function POST(req: NextRequest) {
   const verificationToken = await prisma.verificationToken.findFirst({
     where: {
       token,
-      purpose: VerificationTokenPurpose.EMAIL_VERIFY,
     },
   });
 
@@ -37,7 +36,6 @@ export async function POST(req: NextRequest) {
       await tx.verificationToken.deleteMany({
         where: {
           identifier: verificationToken.identifier,
-          purpose: VerificationTokenPurpose.EMAIL_VERIFY,
         },
       });
     });
