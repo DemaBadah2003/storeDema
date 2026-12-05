@@ -47,7 +47,7 @@ function SearchBarInner() {
         e.preventDefault();
         handleSearchSubmit();
       }}
-      className="flex w-full min-w-0 flex-1 max-w-xl rounded-xl border border-[#dfc4b5] bg-white overflow-hidden h-10 sm:h-11 shadow-inner focus-within:border-[#b36d39] transition-all duration-300"
+      className="flex w-full min-w-0 flex-1 max-w-xl rounded-lg border border-[#dfc4b5] bg-white overflow-hidden h-9 sm:h-10 shadow-inner focus-within:border-[#b36d39] transition-all duration-300"
     >
       <select
         value={category}

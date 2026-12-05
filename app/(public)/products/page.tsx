@@ -29,15 +29,15 @@ export default async function ProductsPage({
   });
 
   return (
-    <div className="p-3 sm:p-6" dir="rtl">
+    <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6" dir="rtl">
       {(category || search) && (
-        <h2 className="text-xl font-bold text-[#5c3e31] mb-6">
+        <h2 className="text-lg sm:text-xl font-bold text-[#5c3e31] mb-4 sm:mb-5">
           {search ? `نتائج البحث عن: "${search}"` : `نتائج الفئة: ${category}`}
         </h2>
       )}
 
       {filteredProducts.length === 0 ? (
-        <p className="text-center text-gray-500 py-20">
+        <p className="text-center text-gray-500 py-14 sm:py-20">
           لا توجد منتجات مطابقة حالياً
         </p>
       ) : (

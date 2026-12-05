@@ -28,9 +28,9 @@ export default function ProductDetails({ product }: { product: Product }) {
   };
 
   return (
-    <div className="max-w-5xl mx-auto p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+    <div className="max-w-5xl mx-auto p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
       {/* صورة المنتج */}
-      <div className="bg-gradient-to-b from-[#fbf5f1] to-[#f5e4da]/40 rounded-2xl relative overflow-hidden h-64 sm:h-96 shadow-[0_4px_12px_rgba(0,0,0,0.03)]">
+      <div className="bg-gradient-to-b from-[#fbf5f1] to-[#f5e4da]/40 rounded-2xl relative overflow-hidden h-56 sm:h-80 shadow-[0_4px_12px_rgba(0,0,0,0.03)]">
         <Image
           src={product.image}
           alt={displayName}
@@ -46,12 +46,12 @@ export default function ProductDetails({ product }: { product: Product }) {
           {displayCategory}
         </p>
 
-        <h1 className="text-2xl md:text-3xl font-black text-[#5c3e31] leading-snug">
+        <h1 className="text-xl md:text-2xl font-black text-[#5c3e31] leading-snug">
           {displayName}
         </h1>
 
         <div className="flex items-baseline gap-2">
-          <span className="text-3xl font-black text-[#a0522d]">
+          <span className="text-2xl font-black text-[#a0522d]">
             {product.price}₪
           </span>
         </div>
@@ -69,7 +69,7 @@ export default function ProductDetails({ product }: { product: Product }) {
         <button
           onClick={handleAddToCart}
           disabled={product.stock === 0}
-          className="mt-4 bg-gradient-to-r from-[#d48c56] to-[#b36d39] hover:from-[#bd7a47] hover:to-[#9e5c2d] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl shadow-[0_4px_10px_rgba(179,109,57,0.2)] transition-all duration-300 active:scale-95"
+          className="mt-3 bg-gradient-to-r from-[#d48c56] to-[#b36d39] hover:from-[#bd7a47] hover:to-[#9e5c2d] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl shadow-[0_4px_10px_rgba(179,109,57,0.2)] transition-all duration-300 active:scale-95"
         >
           {t("add_to_cart")}
         </button>
