@@ -22,7 +22,7 @@ function getNestedValue(obj: any, path: string) {
 
 export default function DataTable({ columns, data, onDelete, onEdit, onAdd, addButtonLabel }: DataTableProps) {
   return (
-    <div className="bg-white p-6 rounded shadow border border-gray-100">
+    <div className="bg-white p-3 sm:p-6 rounded shadow border border-gray-100">
       {onAdd && (
         <button
           onClick={onAdd}
@@ -32,7 +32,8 @@ export default function DataTable({ columns, data, onDelete, onEdit, onAdd, addB
         </button>
       )}
 
-      <table className="w-full text-right border-collapse border border-gray-200">
+      <div className="overflow-x-auto">
+      <table className="w-full min-w-[640px] text-right border-collapse border border-gray-200">
         <thead>
           <tr className="bg-[#fdf5e6] border-b border-[#deb887] text-[#5c4033] text-sm font-bold">
             {columns.map((col, idx) => (
@@ -63,6 +64,7 @@ export default function DataTable({ columns, data, onDelete, onEdit, onAdd, addB
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

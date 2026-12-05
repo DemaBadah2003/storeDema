@@ -144,8 +144,8 @@ export default function CheckoutContent() {
   }
 
   return (
-    <div dir={isRtl ? "rtl" : "ltr"} className="max-w-5xl mx-auto p-6">
-      <h1 className="text-2xl font-black text-[#5c3e31] mb-8">
+    <div dir={isRtl ? "rtl" : "ltr"} className="max-w-5xl mx-auto p-4 sm:p-6">
+      <h1 className="text-xl sm:text-2xl font-black text-[#5c3e31] mb-6 sm:mb-8">
         {t("checkout_title")}
       </h1>
 
@@ -159,7 +159,7 @@ export default function CheckoutContent() {
         {/* عمود بيانات الشحن والدفع */}
         <div className="md:col-span-2 flex flex-col gap-6">
           {/* بيانات الشحن */}
-          <div className="bg-white rounded-2xl shadow p-6">
+          <div className="bg-white rounded-2xl shadow p-4 sm:p-6">
             <h2 className="font-black text-[#5c3e31] mb-4">
               {t("order_details_shipping_address_title")}
             </h2>
@@ -270,7 +270,7 @@ export default function CheckoutContent() {
           </div>
 
           {/* طريقة الدفع */}
-          <div className="bg-white rounded-2xl shadow p-6">
+          <div className="bg-white rounded-2xl shadow p-4 sm:p-6">
             <h2 className="font-black text-[#5c3e31] mb-4">
               {t("order_details_payment_method_title")}
             </h2>
@@ -304,7 +304,7 @@ export default function CheckoutContent() {
         </div>
 
         {/* ملخص الطلب */}
-        <div className="bg-white rounded-2xl shadow p-6 h-fit sticky top-6">
+        <div className="bg-white rounded-2xl shadow p-4 sm:p-6 h-fit md:sticky md:top-6">
           <h2 className="font-black text-[#5c3e31] mb-4">
             {t("order_details_summary_title")}
           </h2>

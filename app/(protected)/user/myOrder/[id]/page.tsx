@@ -83,7 +83,7 @@ export default function OrderDetailsPage() {
   }
 
   return (
-    <div dir={isRtl ? "rtl" : "ltr"} className="max-w-5xl mx-auto p-6">
+    <div dir={isRtl ? "rtl" : "ltr"} className="max-w-5xl mx-auto p-4 sm:p-6">
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-2xl font-black text-[#5c3e31]">{t("order_details_title")}</h1>
         <span
@@ -99,7 +99,7 @@ export default function OrderDetailsPage() {
         {/* عمود بيانات الشحن والدفع */}
         <div className="md:col-span-2 flex flex-col gap-6">
           {/* بيانات الشحن */}
-          <div className="bg-white rounded-2xl shadow p-6">
+          <div className="bg-white rounded-2xl shadow p-4 sm:p-6">
             <h2 className="font-black text-[#5c3e31] mb-4">{t("order_details_shipping_address_title")}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -138,7 +138,7 @@ export default function OrderDetailsPage() {
           </div>
 
           {/* طريقة الدفع */}
-          <div className="bg-white rounded-2xl shadow p-6">
+          <div className="bg-white rounded-2xl shadow p-4 sm:p-6">
             <h2 className="font-black text-[#5c3e31] mb-4">{t("order_details_payment_method_title")}</h2>
             <div className="border border-[#b36d39] bg-[#f5e4da] rounded-xl p-3">
               <span className="font-bold text-sm text-[#5c3e31]">
@@ -149,7 +149,7 @@ export default function OrderDetailsPage() {
         </div>
 
         {/* ملخص الطلب */}
-        <div className="bg-white rounded-2xl shadow p-6 h-fit sticky top-6">
+        <div className="bg-white rounded-2xl shadow p-4 sm:p-6 h-fit md:sticky md:top-6">
           <h2 className="font-black text-[#5c3e31] mb-4">{t("order_details_summary_title")}</h2>
 
           <div className="flex flex-col gap-4 mb-4">

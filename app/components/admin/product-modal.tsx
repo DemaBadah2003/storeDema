@@ -215,9 +215,9 @@ export default function AdminProducts() {
   return (
     <div dir={isRtl ? "rtl" : "ltr"}>
       {/* Header */}
-      <div className="flex justify-between items-center mb-6">
-        <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-black text-[#5c3e31]">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0">
+          <h1 className="text-xl sm:text-2xl font-black text-[#5c3e31]">
             {t("admin_products_title")}
           </h1>
           <input
@@ -228,7 +228,7 @@ export default function AdminProducts() {
             onKeyDown={(e) => {
               if (e.key === "Enter") runSearch();
             }}
-            className="border border-gray-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[#b36d39] bg-white w-64"
+            className="border border-gray-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[#b36d39] bg-white w-full sm:w-64"
           />
           <button
             onClick={runSearch}
@@ -239,15 +239,15 @@ export default function AdminProducts() {
         </div>
         <button
           onClick={openAdd}
-          className="bg-[#b36d39] text-white px-5 py-2 rounded-xl font-bold hover:bg-[#9a5c2e] transition flex items-center gap-2 whitespace-nowrap"
+          className="bg-[#b36d39] text-white px-5 py-2 rounded-xl font-bold hover:bg-[#9a5c2e] transition flex items-center justify-center gap-2 whitespace-nowrap self-start sm:self-auto"
         >
           <span className="text-xl">+</span> {t("admin_products_add_btn")}
         </button>
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-2xl shadow overflow-hidden">
-        <table className={`w-full ${isRtl ? "text-right" : "text-left"}`}>
+      <div className="bg-white rounded-2xl shadow overflow-x-auto">
+        <table className={`w-full min-w-[700px] ${isRtl ? "text-right" : "text-left"}`}>
           <thead className="bg-[#f5e4da] text-[#5c3e31]">
             <tr>
               {tableHeaders.map((h) => (
@@ -378,7 +378,7 @@ export default function AdminProducts() {
       {/* Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-2xl shadow-2xl p-5 sm:p-8 w-full max-w-md mx-3 sm:mx-4 max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-xl font-black text-[#5c3e31]">
                 {editingProduct

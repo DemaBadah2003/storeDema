@@ -111,9 +111,9 @@ export default function AdminOrders() {
   return (
     <div dir={isRtl ? "rtl" : "ltr"}>
       {/* Header - نفس تصميم صفحة المنتجات، خانة البحث على اليمين جنب العنوان */}
-      <div className="flex justify-between items-center mb-6">
-        <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-black text-[#5c3e31]">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0">
+          <h1 className="text-xl sm:text-2xl font-black text-[#5c3e31]">
             {t("admin_orders_title")}
           </h1>
           <input
@@ -124,11 +124,11 @@ export default function AdminOrders() {
             onKeyDown={(e) => {
               if (e.key === "Enter") runSearch();
             }}
-            className="border border-gray-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[#b36d39] bg-white w-64"
+            className="border border-gray-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[#b36d39] bg-white w-full sm:w-64"
           />
           <button
             onClick={runSearch}
-            className="bg-[#b36d39] text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-[#9a5c2e] transition"
+            className="bg-[#b36d39] text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-[#9a5c2e] transition self-start sm:self-auto"
           >
             {t("admin_orders_search_btn")}
           </button>
@@ -137,7 +137,7 @@ export default function AdminOrders() {
 
       {/* شريط تعديل الحالة - بنفس هوية الألوان بدل الأزرق */}
       {editingId && (
-        <div className="mb-4 flex items-center gap-3 bg-[#f5e4da] p-4 rounded-xl">
+        <div className="mb-4 flex flex-wrap items-center gap-3 bg-[#f5e4da] p-3 sm:p-4 rounded-xl">
           <span className="text-sm font-bold text-[#5c3e31]">
             {t("admin_orders_edit_status_label")}
           </span>
@@ -168,8 +168,8 @@ export default function AdminOrders() {
       )}
 
       {/* Table - نفس تصميم صفحة المنتجات بالضبط */}
-      <div className="bg-white rounded-2xl shadow overflow-hidden">
-        <table className="w-full text-right">
+      <div className="bg-white rounded-2xl shadow overflow-x-auto">
+        <table className="w-full min-w-[760px] text-right">
           <thead className="bg-[#f5e4da] text-[#5c3e31]">
             <tr>
               {[

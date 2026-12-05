@@ -78,19 +78,19 @@ export default function SigninForm() {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-gray-100 flex flex-col items-center pt-8 px-4"
+      className="min-h-screen bg-gray-100 flex flex-col items-center pt-6 sm:pt-8 px-3 sm:px-4 pb-8"
     >
       {/* اللوغو */}
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
           {t("store_name_prefix")}{" "}
           <span style={{ color: "#D4900A" }}>{t("store_name_highlight")}</span>
         </h1>
       </div>
 
       {/* بطاقة تسجيل الدخول */}
-      <div className="bg-white rounded-lg border border-gray-300 p-6 w-full max-w-sm shadow-sm">
-        <h2 className="text-2xl font-semibold text-gray-900 mb-5">
+      <div className="bg-white rounded-lg border border-gray-300 p-5 sm:p-6 w-full max-w-sm shadow-sm">
+        <h2 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-5">
           {t("signin_title")}
         </h2>
 

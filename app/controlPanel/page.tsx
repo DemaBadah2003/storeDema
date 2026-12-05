@@ -19,13 +19,13 @@ export default function DashboardHome() {
     <div className="space-y-8" dir="rtl">
       
       {/* 1. صف البطاقات (KPIs) - مع نسب النمو */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
         {[
           { title: "إجمالي المبيعات", value: 15000, trend: "+12%" },
           { title: "الطلبات الجديدة", value: 5, trend: "+2%" },
           { title: "المنتجات النشطة", value: 24, trend: "0%" }
         ].map((item, idx) => (
-          <div key={idx} className="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex justify-between items-start">
+          <div key={idx} className="bg-white p-4 sm:p-6 rounded-lg shadow-sm border border-gray-100 flex justify-between items-start">
             <div>
               <h3 className="text-gray-500 text-sm">{item.title}</h3>
               <p className="text-2xl font-bold mt-2">
@@ -40,9 +40,9 @@ export default function DashboardHome() {
       </div>
 
       {/* 2. قسم المخططات البيانية الاحترافية */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {/* مخطط خطي للمبيعات */}
-        <div className="bg-white p-6 rounded-lg shadow-sm">
+        <div className="bg-white p-4 sm:p-6 rounded-lg shadow-sm">
           <h3 className="font-bold mb-6 text-gray-700">اتجاه المبيعات</h3>
           <div className="h-72">
              <ResponsiveContainer width="100%" height="100%">
@@ -65,7 +65,7 @@ export default function DashboardHome() {
         </div>
         
         {/* مخطط أعمدة للمنتجات */}
-        <div className="bg-white p-6 rounded-lg shadow-sm">
+        <div className="bg-white p-4 sm:p-6 rounded-lg shadow-sm">
            <h3 className="font-bold mb-6 text-gray-700">الأداء الشهري للمنتجات</h3>
            <div className="h-72">
              <ResponsiveContainer width="100%" height="100%">

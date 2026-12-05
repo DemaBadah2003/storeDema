@@ -52,11 +52,11 @@ export default function CartPage() {
                 height={80}
                 className="object-cover rounded shrink-0"
               />
-              <div className="flex-1 min-w-[calc(100%-6rem)] sm:min-w-0">
+              <div className="flex-1 min-w-0">
                 <p className="font-bold">{item.product.nameAr}</p>
                 <p>{(Number(item.product.price) * item.quantity).toFixed(2)}₪</p>
               </div>
-              <div className="flex w-full sm:w-auto items-center justify-end gap-2 sm:gap-3">
+              <div className="basis-full sm:basis-auto flex items-center justify-end gap-2 sm:gap-3">
                 <button onClick={() => changeQty(item.product.id, -1)} className="px-2 font-bold">−</button>
                 <span>{item.quantity}</span>
                 <button onClick={() => changeQty(item.product.id, 1)} className="px-2 font-bold">+</button>
