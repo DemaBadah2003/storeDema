@@ -19,12 +19,13 @@ const products = [
   { id: "15", name: 'Wooden Door', nameAr: 'باب خشبي', price: 189.99, image: '/door.jpg', category: 'المنزل', categorySlug: 'home', stock: 5 },
   { id: "16", name: 'Laptop', nameAr: 'لابتوب', price: 899.99, image: '/laptop.jpg', category: 'إلكترونيات', categorySlug: 'electronics', stock: 8 },
   { id: "17", name: 'Running Shoes', nameAr: 'حذاء رياضي', price: 59.99, image: '/shoes.jpg', category: 'أحذية', categorySlug: 'shoes', stock: 25 },
-  { id: "18", name: 'T-Shirt', nameAr: 'تيشيرت', price: 14.99, image: '/t-shirt.jpg', category: 'ملابس', categorySlug: 'clothes', stock: 60 },
+  { id: "18", name: 'Blouse', nameAr: 'بلوزة', price: 99, image: '/t-shirt.jpg', category: 'ملابس', categorySlug: 'clothes', stock: 60 },
   { id: "19", name: 'Handbag', nameAr: 'حقيبة يد', price: 39.99, image: '/bag.jpg', category: 'حقائب', categorySlug: 'bags', stock: 18 },
-  { id: "20", name: 'Wall Clock', nameAr: 'ساعة حائط', price: 22.99, image: '/oclock.jpg', category: 'ساعات', categorySlug: 'watches', stock: 14 },
+  { id: "20", name: 'Alarm Clock', nameAr: 'ساعة منبه', price: 22.99, image: '/oclock.jpg', category: 'ساعات', categorySlug: 'watches', stock: 14 },
   { id: "21", name: 'Football', nameAr: 'كرة قدم', price: 17.99, image: '/ball.jpg', category: 'رياضة', categorySlug: 'sports', stock: 40 },
   { id: "22", name: 'Makeup Set', nameAr: 'طقم مكياج', price: 34.99, image: '/makup.jpg', category: 'جمال', categorySlug: 'beauty', stock: 22 },
-  { id: "23", name: 'House Decoration', nameAr: 'ديكور منزلي', price: 27.99, image: '/house.jpg', category: 'المنزل', categorySlug: 'home', stock: 16 },
+  { id: "23", name: 'House', nameAr: 'منزل', price: 27.99, image: '/house.jpg', category: 'المنزل', categorySlug: 'home', stock: 16 },
+  { id: "24", name: 'Patterned Blouse', nameAr: 'بلوزة مزخرفة', price: 14.99, image: '/shirt.jpg', category: 'ملابس', categorySlug: 'clothes', stock: 60 },
 ];
 
 async function main() {
@@ -48,14 +49,31 @@ async function main() {
     },
   });
 
-  console.log("✅ تم إعداد دور العميل الافتراضي.");
+  await prisma.userRole.upsert({
+    where: { slug: "admin" },
+    update: {
+      name: "مدير النظام",
+      description: "مسؤول إدارة المتجر والنظام",
+      isDefault: false,
+    },
+    create: {
+      slug: "admin",
+      name: "مدير النظام",
+      description: "مسؤول إدارة المتجر والنظام",
+      isDefault: false,
+    },
+  });
+
+  console.log("✅ تم إعداد دوري العميل ومدير النظام.");
   console.log("🌱 بدء إضافة المنتجات...");
 
   for (const product of products) {
+    const data = { ...product, nameEn: product.name };
+    const { id, ...updateData } = data;
     await prisma.product.upsert({
-      where: { id: product.id },
-      update: {},
-      create: product,
+      where: { id },
+      update: updateData,
+      create: data,
     });
     console.log(`✅ تمت إضافة/تحديث: ${product.nameAr}`);
   }

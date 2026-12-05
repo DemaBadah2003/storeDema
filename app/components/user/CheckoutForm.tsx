@@ -170,6 +170,7 @@ export default function CheckoutContent() {
                 </label>
                 <input
                   name="fullName"
+                  autoComplete="off"
                   value={form.fullName}
                   onChange={handleChange}
                   placeholder={t("checkout_full_name_placeholder")}
@@ -191,6 +192,7 @@ export default function CheckoutContent() {
                 </label>
                 <input
                   name="phone"
+                  autoComplete="off"
                   value={form.phone}
                   onChange={handleChange}
                   placeholder={t("checkout_phone_placeholder")}
@@ -213,6 +215,7 @@ export default function CheckoutContent() {
                 </label>
                 <input
                   name="city"
+                  autoComplete="off"
                   value={form.city}
                   onChange={handleChange}
                   placeholder={t("checkout_city_placeholder")}
@@ -234,6 +237,7 @@ export default function CheckoutContent() {
                 </label>
                 <input
                   name="address"
+                  autoComplete="off"
                   value={form.address}
                   onChange={handleChange}
                   placeholder={t("checkout_address_placeholder")}
