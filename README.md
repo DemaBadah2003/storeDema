@@ -1,36 +1,171 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dema Store
 
-## Getting Started
+متجر **Dema Store** هو تطبيق تجارة إلكترونية يدعم العربية والإنجليزية. يتيح تصفح المنتجات وإدارة سلة التسوق وإرسال الطلبات، ويوفر مساحة إدارية لإدارة المتجر.
 
-First, run the development server:
+## لقطات من المتجر
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+اللقطات التالية من مجلد `public/screenShoot` ومرتبة حسب رحلة المستخدم داخل المتجر.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 1. الصفحة الرئيسية — العربية
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+تعرض الواجهة الرئيسية رسالة ترحيبية وروابط للتسوق حسب الفئة.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+![الصفحة الرئيسية باللغة العربية](./public/screenShoot/2.png)
 
-## Learn More
+### 2. الصفحة الرئيسية — الإنجليزية
 
-To learn more about Next.js, take a look at the following resources:
+تعرض الصفحة الرئيسية باللغة الإنجليزية الدعوة للتسوق وبطاقات الفئات.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+![الصفحة الرئيسية باللغة الإنجليزية](./public/screenShoot/5.png)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 3. صفحة المنتجات
 
-## Deploy on Vercel
+تعرض بطاقات المنتجات صورها وأسماءها وفئاتها وأسعارها، مع خيارات عرض التفاصيل وإضافة المنتج إلى السلة.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+![كتالوج المنتجات](./public/screenShoot/3.png)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+تُظهر اللقطة التالية جزءًا آخر من قائمة المنتجات.
+
+![متابعة كتالوج المنتجات](./public/screenShoot/4.png)
+
+### 4. صفحة تسجيل الدخول
+
+تتيح للمستخدم إدخال البريد الإلكتروني وكلمة المرور لتسجيل الدخول.
+
+![صفحة تسجيل الدخول](./public/screenShoot/6.png)
+
+### 5. صفحة إنشاء حساب
+
+تحتوي على حقول إنشاء حساب جديد، بما فيها الاسم والبريد الإلكتروني وكلمة المرور.
+
+![صفحة إنشاء حساب](./public/screenShoot/7.png)
+
+### 6. سلة التسوق
+
+تعرض المنتجات المختارة وكمياتها وأسعارها، مع إمكانية تعديل الكمية أو حذف المنتج ومراجعة الإجمالي.
+
+![سلة التسوق](./public/screenShoot/8.png)
+
+### 7. صفحة تأكيد الطلب
+
+تتيح إدخال بيانات التوصيل ومراجعة ملخص الطلب واختيار طريقة الدفع المعروضة.
+
+![صفحة تأكيد الطلب](./public/screenShoot/87.png)
+
+### 8. صفحة طلباتي
+
+تعرض طلبات المستخدم وحالتها وإجماليها، مع رابط لعرض تفاصيل الطلب.
+
+![صفحة طلباتي](./public/screenShoot/9.png)
+
+> توجد صفحات أخرى في الكود، مثل تفاصيل المنتج ولوحات الإدارة، لكن لا تظهر لها لقطات ضمن الصور المعروضة هنا.
+
+## المشكلة
+
+يحتاج المشتري إلى طريقة سهلة لاكتشاف المنتجات ومقارنة أسعارها وجمع ما يرغب بشرائه في سلة واحدة ثم إرسال طلب يتضمن بيانات التوصيل. ويحتاج القائمون على المتجر إلى مكان مركزي لإدارة كتالوج المنتجات ومراجعة طلبات العملاء.
+
+## الحل
+
+يجمع Dema Store تصفح المنتجات وإدارة السلة وإتمام الطلب ومراجعة سجل الطلبات في تطبيق واحد. كما يوفر لوحة إدارية لإدارة المنتجات والطلبات. تدعم الواجهة العربية والإنجليزية، بما في ذلك اتجاه الكتابة من اليمين إلى اليسار عند استخدام العربية.
+
+## المميزات
+
+- تصفح كتالوج المنتجات مع الصور والأسعار والفئات وكميات المخزون.
+- البحث عن المنتجات وتصفيتها حسب الفئة.
+- عرض تفاصيل المنتج.
+- إضافة المنتجات إلى سلة محفوظة، وتغيير الكميات أو حذف المنتجات منها.
+- إرسال طلب يتضمن الاسم ورقم الهاتف والمدينة وعنوان التوصيل.
+- اختيار طريقة الدفع المعروضة: نقدًا أو بطاقة. يوفّر الكود اختيار الطريقة، لكنه لا يتضمن تكاملًا ظاهرًا مع بوابة دفع.
+- عرض سجل الطلبات وحالاتها وتفاصيل المنتجات والتوصيل والإجماليات.
+- صفحات إنشاء الحساب وتسجيل الدخول والتحقق من البريد الإلكتروني وإعادة تعيين كلمة المرور وتغييرها.
+- لوحة أدمن تعرض ملخصات المنتجات والمخزون، ومخططات الفئات والمخزون والمنتجات الأعلى قيمة واتجاه المبيعات.
+- إدارة المنتجات من لوحة الأدمن: عرض وبحث وإضافة وتعديل وحذف.
+- إدارة الطلبات من لوحة الأدمن: البحث وتحديث حالة الطلب والحذف.
+- ترجمات عربية وإنجليزية مع دعم تخطيط RTL.
+- نماذج Prisma للمستخدمين والمنتجات والطلبات وعناصر الطلب والأدوار والصلاحيات ورموز التحقق.
+
+## الصفحات والواجهات
+
+### الصفحات الموجودة في كود التطبيق
+
+| القسم | المسار | الغرض |
+| --- | --- | --- |
+| المتجر | `/` | صفحة رئيسية تتضمن روابط الفئات وزرًا للانتقال إلى التسوق |
+| المتجر | `/products` | كتالوج المنتجات مع البحث والتصفية حسب الفئة |
+| المتجر | `/products/[id]` | تفاصيل المنتج |
+| المتجر | `/cart` | مراجعة عناصر السلة وكمياتها |
+| العميل | `/user` | روابط سريعة إلى إتمام الطلبات والطلبات السابقة |
+| العميل | `/user/checkout` | إدخال بيانات التوصيل وإرسال الطلب |
+| العميل | `/user/myOrder` | عرض طلبات العميل |
+| العميل | `/user/myOrder/[id]` | عرض تفاصيل الطلب والتوصيل |
+| الأدمن | `/admin` | لوحة المنتجات والمخزون والمبيعات |
+| الأدمن | `/admin/products` | إدارة المنتجات |
+| الأدمن | `/admin/orders` | البحث عن الطلبات وإدارتها |
+| المصادقة | `/signin`, `/signup` | تسجيل الدخول وإنشاء حساب |
+| المصادقة | `/verify-email` | صفحة التحقق من البريد الإلكتروني |
+| المصادقة | `/reset-password`, `/change-password` | استعادة كلمة المرور وتغييرها |
+| قانوني | `/terms`, `/privacy` | صفحات الشروط والخصوصية |
+
+يحتوي المستودع أيضًا على `/controlPanel`، وهي صفحة لوحة منفصلة تتضمن قيمًا تجريبية في الكود، وليست لوحة `/admin` المرتبطة ببيانات قاعدة البيانات.
+
+## التقنيات المستخدمة
+
+- **إطار العمل:** Next.js 16 وReact 19
+- **لغة البرمجة:** TypeScript، بما في ذلك مكونات TSX
+- **قاعدة البيانات:** PostgreSQL
+- **ORM وتعريف المخطط:** Prisma 7
+- **المصادقة:** NextAuth.js
+- **إدارة حالة الواجهة:** Zustand مع حفظ بيانات السلة
+- **الترجمة:** i18next وreact-i18next
+- **المخططات البيانية:** Recharts
+- **التنسيق:** Tailwind CSS 4
+- **مكتبات أخرى:** Zod وReact Hook Form وbcrypt وNodemailer وSonner وLucide React وRemix Icon
+
+## لغات وملفات المشروع
+
+- TypeScript وTSX
+- CSS مع أصناف Tailwind CSS
+- مخطط Prisma
+- ملفات ترحيل SQL
+- ملفات إعداد وحزم بصيغة JSON
+
+## بدء التشغيل
+
+### المتطلبات
+
+- Node.js وnpm
+- قاعدة بيانات PostgreSQL
+
+### الإعداد
+
+1. تثبيت الاعتماديات:
+
+   ```bash
+   npm install
+   ```
+
+2. انسخ `.env.example` إلى `.env` وأضف القيم المطلوبة لبيئتك. أضف على الأقل `DATABASE_URL` و`NEXTAUTH_SECRET` و`NEXTAUTH_URL`. تُستخدم إعدادات SMTP في وظائف البريد الإلكتروني.
+
+3. تطبيق ترحيلات قاعدة البيانات وتوليد Prisma Client:
+
+   ```bash
+   npx prisma migrate deploy
+   npx prisma generate
+   ```
+
+4. إضافة أدوار المشروع والمنتجات التجريبية إلى قاعدة البيانات:
+
+   ```bash
+   npx prisma db seed
+   ```
+
+5. تشغيل خادم التطوير:
+
+   ```bash
+   npm run dev
+   ```
+
+## ملاحظات
+
+- ينشئ ملف seed أو يحدّث دوري `customer` و`admin` وسجلات المنتجات التجريبية، ويعيّن دور `customer` كدور افتراضي.
+- تعرض الصور Prisma Studio بشكل منفصل عن المتجر. نافذة حفظ العنوان التي ظهرت في صورة الطلبات تابعة للمتصفح وليست جزءًا من واجهة التطبيق.
