@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 
 const Divider = () => (
-  <div className="w-px bg-[#dfc4b5] h-8 shrink-0" />
+  <div className="hidden sm:block w-px bg-[#dfc4b5] h-8 shrink-0" />
 );
 
 export default function NavActions() {
@@ -54,9 +54,9 @@ export default function NavActions() {
         <div className="relative" ref={menuRef}>
           <button
             onClick={() => setOpen((prev) => !prev)}
-            className="flex flex-col justify-center hover:border hover:border-white rounded px-3 py-1 min-w-fit transition"
+            className="flex flex-col justify-center hover:border hover:border-white rounded px-1 sm:px-3 py-1 min-w-fit max-w-28 sm:max-w-none transition"
           >
-            <span className="text-[#5c3e31] font-bold text-sm">
+            <span className="text-[#5c3e31] font-bold text-xs sm:text-sm truncate">
               {session.user.name} ▾
             </span>
           </button>
@@ -76,12 +76,12 @@ export default function NavActions() {
         <>
           <Link
             href="/signin"
-            className="flex flex-col justify-center hover:border hover:border-white rounded px-3 py-1 min-w-fit transition"
+            className="flex flex-col justify-center hover:border hover:border-white rounded px-1 sm:px-3 py-1 min-w-fit transition"
           >
-            <span className="text-[#8a6d5f] text-[11px] font-medium text-right">
+            <span className="hidden sm:block text-[#8a6d5f] text-[11px] font-medium text-right">
               {t("hello_login")}
             </span>
-            <span className="text-[#5c3e31] font-bold text-sm">
+            <span className="text-[#5c3e31] font-bold text-xs sm:text-sm">
               {t("my_account")} ▾
             </span>
           </Link>
@@ -90,12 +90,12 @@ export default function NavActions() {
 
           <Link
             href="/signup"
-            className="flex flex-col justify-center hover:border hover:border-white rounded px-3 py-1 min-w-fit transition"
+            className="flex flex-col justify-center hover:border hover:border-white rounded px-1 sm:px-3 py-1 min-w-fit transition"
           >
-            <span className="text-[#8a6d5f] text-[11px] font-medium text-right">
+            <span className="hidden sm:block text-[#8a6d5f] text-[11px] font-medium text-right">
               {t("new")}
             </span>
-            <span className="text-[#5c3e31] font-bold text-sm">
+            <span className="text-[#5c3e31] font-bold text-xs sm:text-sm">
               {t("create_account")}
             </span>
           </Link>
@@ -105,14 +105,17 @@ export default function NavActions() {
       <Divider />
 
       {/* ✅ بدل الـ Link الثابت بـ button مع توجيه ذكي حسب الدور */}
-      <button
-        onClick={handleAccountManagementClick}
-        className="flex flex-col justify-center hover:border hover:border-white rounded px-3 py-1 min-w-fit transition"
-      >
-        <span className="text-[#5c3e31] font-bold text-sm">
-          {t("account_management")}
-        </span>
-      </button>
+      {isLoggedIn && (
+        <button
+          onClick={handleAccountManagementClick}
+          className="flex flex-col justify-center hover:border hover:border-white rounded px-1 sm:px-3 py-1 min-w-fit transition"
+        >
+          <span className="text-[#5c3e31] font-bold text-xs sm:text-sm">
+            <span className="sm:hidden">{t("my_account")}</span>
+            <span className="hidden sm:inline">{t("account_management")}</span>
+          </span>
+        </button>
+      )}
 
     </div>
   );

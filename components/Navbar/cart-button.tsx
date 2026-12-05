@@ -22,10 +22,11 @@ export default function CartButton() {
   return (
     <Link
       href="/cart"
-      className="relative flex items-center gap-3 border border-transparent hover:border-[#dfc4b5] hover:bg-white/40 rounded-xl px-4 py-1 min-w-fit transition"
+      aria-label={`${count} ${t("cart_items")} ${t("cart")}`}
+      className="relative flex items-center gap-1 sm:gap-3 border border-transparent hover:border-[#dfc4b5] hover:bg-white/40 rounded-xl px-1 sm:px-4 py-1 min-w-fit transition"
     >
       <div className="relative">
-        <svg className="w-8 h-8 text-[#5c3e31]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-[#5c3e31]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4m-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
         </svg>
         {count > 0 && (
@@ -34,7 +35,7 @@ export default function CartButton() {
           </span>
         )}
       </div>
-      <div className={`flex flex-col justify-center ${isRtl ? "text-right" : "text-left"}`}>
+      <div className={`hidden sm:flex flex-col justify-center ${isRtl ? "text-right" : "text-left"}`}>
         <span className="text-[#8a6d5f] text-[11px] font-semibold">
           {count} {t("cart_items")}
         </span>

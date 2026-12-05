@@ -29,7 +29,7 @@ export default async function ProductsPage({
   });
 
   return (
-    <div className="p-6" dir="rtl">
+    <div className="p-3 sm:p-6" dir="rtl">
       {(category || search) && (
         <h2 className="text-xl font-bold text-[#5c3e31] mb-6">
           {search ? `نتائج البحث عن: "${search}"` : `نتائج الفئة: ${category}`}
@@ -41,7 +41,7 @@ export default async function ProductsPage({
           لا توجد منتجات مطابقة حالياً
         </p>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {filteredProducts.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

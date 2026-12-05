@@ -11,11 +11,11 @@ export default function CategoryBar() {
   const [openCat, setOpenCat] = useState<string | null>(null);
 
   return (
-    <div className="bg-[#ebd2c3] relative z-50 px-6 py-2 border-b border-[#dfc4b5]">
-      <div className="flex items-center gap-4 overflow-x-auto scrollbar-none">
+    <div className="bg-[#ebd2c3] relative z-50 px-2 sm:px-6 py-2 border-b border-[#dfc4b5]">
+      <div className="flex items-center gap-1 sm:gap-4 overflow-x-auto scrollbar-none">
         
         {/* رابط "الكل" */}
-        <Link href="/products" className="text-[#5c3e31] text-sm px-3 py-1 hover:bg-white/50 rounded-lg font-extrabold transition">
+        <Link href="/products" className="text-[#5c3e31] text-xs sm:text-sm px-2 sm:px-3 py-1 hover:bg-white/50 rounded-lg font-extrabold transition whitespace-nowrap shrink-0">
           {t("all")}
         </Link>
 
@@ -29,7 +29,7 @@ export default function CategoryBar() {
           >
             <Link 
               href={`/products?category=${cat.slug}`}
-              className="text-[#5c3e31] text-sm px-3 py-1 hover:bg-white/50 rounded-lg flex items-center gap-1 font-bold transition"
+              className="text-xs sm:text-sm text-[#5c3e31] px-2 sm:px-3 py-1 hover:bg-white/50 rounded-lg flex items-center gap-1 font-bold transition whitespace-nowrap"
             >
               <span>{cat.icon}</span>
               {t(cat.slug, cat.name)}

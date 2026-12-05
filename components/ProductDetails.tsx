@@ -28,9 +28,9 @@ export default function ProductDetails({ product }: { product: Product }) {
   };
 
   return (
-    <div className="max-w-5xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-10">
+    <div className="max-w-5xl mx-auto p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
       {/* صورة المنتج */}
-      <div className="bg-gradient-to-b from-[#fbf5f1] to-[#f5e4da]/40 rounded-2xl relative overflow-hidden h-96 shadow-[0_4px_12px_rgba(0,0,0,0.03)]">
+      <div className="bg-gradient-to-b from-[#fbf5f1] to-[#f5e4da]/40 rounded-2xl relative overflow-hidden h-64 sm:h-96 shadow-[0_4px_12px_rgba(0,0,0,0.03)]">
         <Image
           src={product.image}
           alt={displayName}

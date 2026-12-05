@@ -12,17 +12,17 @@ export default function Navbar() {
  
   return ( 
     <header className="w-full shadow-sm relative z-50 select-none"> 
-      <nav className="bg-[#f5e4da] border-b border-[#e6cebf] px-6 py-3.5"> 
-        <div className="flex items-center justify-between gap-6 h-14"> 
-          <div className="flex items-center gap-4"> 
+      <nav className="bg-[#f5e4da] border-b border-[#e6cebf] px-3 sm:px-6 py-2 sm:py-3.5">
+        <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-2 sm:gap-6">
+          <div className="order-1 flex items-center gap-2 sm:gap-4 shrink-0">
             <Logo /> 
           </div> 
-          <div className="flex-1 max-w-2xl mx-4">
+          <div className="order-3 sm:order-2 basis-full sm:basis-auto flex-1 min-w-0 max-w-2xl mx-0 sm:mx-4">
             <SearchBar /> 
           </div>
-          <div className="flex items-center gap-5"> 
+          <div className="order-2 sm:order-3 flex items-center gap-1 sm:gap-5 shrink-0">
             <NavActions /> 
-            <div className="w-px bg-[#e6cebf] h-6 self-center" /> 
+            <div className="hidden sm:block w-px bg-[#e6cebf] h-6 self-center" />
             <CartButton /> 
           </div> 
         </div> 

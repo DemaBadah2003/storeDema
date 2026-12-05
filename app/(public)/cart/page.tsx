@@ -43,31 +43,31 @@ export default function CartPage() {
           {cart.map((item) => (
             <div
               key={item.product.id}
-              className="flex gap-4 items-center bg-white p-4 rounded-xl border border-gray-100"
+              className="flex flex-wrap sm:flex-nowrap gap-3 sm:gap-4 items-center bg-white p-3 sm:p-4 rounded-xl border border-gray-100"
             >
               <Image
                 src={item.product.image}
                 alt={item.product.nameAr}
                 width={80}
                 height={80}
-                className="object-cover rounded"
+                className="object-cover rounded shrink-0"
               />
-              <div className="flex-1">
+              <div className="flex-1 min-w-[calc(100%-6rem)] sm:min-w-0">
                 <p className="font-bold">{item.product.nameAr}</p>
                 <p>{(Number(item.product.price) * item.quantity).toFixed(2)}₪</p>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex w-full sm:w-auto items-center justify-end gap-2 sm:gap-3">
                 <button onClick={() => changeQty(item.product.id, -1)} className="px-2 font-bold">−</button>
                 <span>{item.quantity}</span>
                 <button onClick={() => changeQty(item.product.id, 1)} className="px-2 font-bold">+</button>
-                <button onClick={() => removeItem(item.product.id)} className="text-red-500 text-xs mr-4">
+                <button onClick={() => removeItem(item.product.id)} className="text-red-500 text-xs mr-2 sm:mr-4">
                   {t("cart_remove_item")}
                 </button>
               </div>
             </div>
           ))}
 
-          <div className="text-xl font-bold pt-4">
+          <div className="text-lg sm:text-xl font-bold pt-4">
             {t("cart_total_label")} {cartTotal.toFixed(2)}₪
           </div>
 
